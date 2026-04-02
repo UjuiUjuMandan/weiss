@@ -6,13 +6,14 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"fmt"
-	"github.com/elazarl/goproxy"
 	"log"
 	"net"
 	"net/http"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/elazarl/goproxy"
 )
 
 var (
@@ -67,7 +68,7 @@ func Start(port string, jsonData string) {
 			}
 		}
 	}
-	var doh = "doh.dns.sb"
+	var doh = "https://77.88.8.1/dns-query"
 	if val, ok := hardMap["doh"]; ok {
 		doh = val
 	}
